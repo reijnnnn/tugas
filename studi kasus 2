@@ -1,0 +1,60 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    string namaFilm;
+    int jumlahTiket;
+    float hargaTiket = 50000; // harga per tiket
+    float total, bayar, kembalian;
+    int pilihan;
+
+    cout << "\nPEMESANAN TIKET BIOSKOP " << endl;
+
+    cout << "\nDaftar Film Hari Ini:" << endl;
+    cout << "1. Agak Laen" << endl;
+    cout << "2. Dilan 1990" << endl;
+    cout << "3. Furious 7" << endl;
+    cout << "4. Spider-Man: No Way Home" << endl;
+
+    cout << "\nPilih film (1-4): ";
+    cin >> pilihan;
+
+    if (pilihan == 1)
+        namaFilm = "Inside Out 2";
+    else if (pilihan == 2)
+        namaFilm = "Venom: The Last Dance";
+    else if (pilihan == 3)
+        namaFilm = "Frozen III";
+    else if (pilihan == 4)
+        namaFilm = "Deadpool & Wolverine";
+    else {
+        cout << "Pilihan tidak valid!" << endl;
+        return 0;
+    }
+
+    cout << "Masukkan jumlah tiket yang ingin dibeli: ";
+    cin >> jumlahTiket;
+
+    total = jumlahTiket * hargaTiket;
+
+    cout << "\nSTRUK PEMBELIAN TIKET " << endl;
+    cout << "Film          : " << namaFilm << endl;
+    cout << "Jumlah Tiket  : " << jumlahTiket << endl;
+    cout << "Harga per Tiket: Rp" << hargaTiket << endl;
+    cout << "Total Bayar   : Rp" << total << endl;
+
+    cout << "\nMasukkan jumlah uang pembayaran: Rp";
+    cin >> bayar;
+
+    if (bayar < total) {
+        cout << "Uang tidak cukup! Transaksi dibatalkan." << endl;
+    } else {
+        kembalian = bayar - total;
+        cout << "Kembalian Anda: Rp" << kembalian << endl;
+        cout << "\nPEMBAYARAN BERHASIL " << endl;
+        cout << "\nTerima kasih telah membeli tiket!" << endl;
+        cout << "Selamat menonton " << namaFilm << "" << endl;
+    }
+
+    return 0;
+}
